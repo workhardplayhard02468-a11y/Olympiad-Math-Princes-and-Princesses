@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>奥数星星乐园</title>
+<meta name="claude:search" content="小学奥数班积分排行榜。老师可以给学生加分、撤销、管理班级和角色，学生可以查看前五名和全班积分。可爱的街机风格，有萌宠、太空、神兽三种主题。">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6d8;--card:#fff;--ink:#2b2350;--soft:#6d668c;--a:#ff5d73;--b:#ffc930;--c:#35c98e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-skin="space"]{--bg:#e9edff;--a:#6a5cff;--b:#4fd6ff;--c:#ff7ac6}
+:root[data-skin="myth"]{--bg:#e4f8ee;--a:#e8507a;--b:#ffb23e;--c:#17a68c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#191433;--card:#282150;--ink:#fff7e6;--soft:#bdb5e0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#191433;--card:#282150;--ink:#fff7e6;--soft:#bdb5e0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(color-mix(in srgb,var(--a) 22%,transparent) 2px,transparent 2px) 0 0/26px 26px;color:var(--ink);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}
+h1,h2,h3,.big{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;margin:0}
+h1{font-size:clamp(2rem,7vw,3.2rem);color:var(--a);text-shadow:3px 3px 0 var(--b)}
+h2{font-size:1.7rem;margin:26px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:6px 12px;max-width:100%}
+button{cursor:pointer;box-shadow:0 4px 0 var(--ink);font-weight:700}
+button:active{transform:translateY(4px);box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--c);outline-offset:2px}
+.on{background:var(--b);color:#2b2350}
+.hot{background:var(--a);color:#fff}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:12px;text-align:center;position:relative;min-width:0;overflow-wrap:anywhere}
+:root[data-skin="space"] .card{border-radius:40px 12px}
+:root[data-skin="myth"] .card{border-style:double;border-width:6px}
+.podium{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+.podium .card{padding:10px 4px}
+.r1{order:3;min-height:250px;background:linear-gradient(var(--b) 0 40%,var(--card) 40%)}
+.r2{order:2;min-height:222px}.r3{order:4;min-height:204px}.r4{order:1;min-height:184px}.r5{order:5;min-height:174px}
+@media(max-width:640px){.podium{grid-template-columns:1fr 1fr}.podium .card{order:0;min-height:0}.podium .r1{order:-1;grid-column:1/-1}}
+.av{font-size:3.2rem;line-height:1.2;display:block}
+.pts{font-size:2rem;color:var(--a);font-variant-numeric:tabular-nums}
+.av svg{width:96px;height:96px}.pick button{width:92px;padding:4px;font-size:.75rem}.pick svg{width:64px;height:64px;display:block;margin:auto}
+.ban{background:var(--b);color:#2b2350;font-size:.75rem;font-weight:700;margin:4px -6px;padding:2px 10px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+#year{display:inline-block;transform:rotate(-2deg);padding:4px 18px}
+.tag{display:inline-block;background:var(--c);color:#14102b;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.aw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.aw button{font-size:.78rem;padding:4px 2px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.bump{animation:bump .7s}
+@keyframes bump{30%{transform:scale(1.08) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}}
+.fx{position:fixed;pointer-events:none;font-size:1.6rem;z-index:30;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+dialog{width:min(560px,94vw);max-height:85vh;border:4px solid var(--ink);border-radius:24px;background:var(--bg);color:var(--ink);padding:16px}
+dialog::backdrop{background:#1a1238aa}
+.line{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dashed var(--soft)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:12px;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20;width:max-content;max-width:92vw}
+#toast:empty{display:none}
+.note{color:var(--soft);font-size:.9rem}
+#report{display:none}
+@media print{:root{--card:#fff!important;--ink:#2b2350!important;--soft:#6d668c!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}body{background:#fff}main,#toast,dialog{display:none!important}#report{display:block}#report section+section{break-before:page}#report .card{break-inside:avoid}#report .podium{grid-template-columns:repeat(5,1fr)}#report .podium .card{min-height:0;grid-column:auto;order:0}#report .grid{grid-template-columns:repeat(4,1fr)}#report .av svg{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="row between">
+  <h1>奥数星星乐园</h1>
+  <div class="row"><button id="snd"></button><button id="login" class="hot"></button></div>
+</header>
+<div class="row" id="skins" style="margin-top:12px"></div>
+<div class="card big" id="year" style="margin-top:12px"></div>
+<p class="note" id="status">正在打开乐园……</p>
+<div id="demo"></div>
+<nav class="row" id="tabs"></nav>
+<h2 id="ht"></h2>
+<div class="podium" id="podium"></div>
+<div id="tools" class="row" style="margin-top:22px"></div>
+<h2>全班小伙伴</h2>
+<div class="grid" id="roster"></div>
+</main>
+<div id="report"></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script>
+const SKINS={pet:{name:"🐾 萌宠训练师",av:"🐱🐶🐰🐹🦊🐼🐨🐸🐥🐧🦔🐢",ranks:["新手训练师","活力训练师","精英训练师","馆主","冠军大师"]},
+space:{name:"🚀 星际探险家",av:"🚀🛸👾🤖🌟🪐🌙☄️🌍🛰️🔭🌈",ranks:["见习宇航员","飞行员","领航员","舰长","银河传奇"]},
+myth:{name:"🐉 神兽传说",av:"🐉🦄🦅🦁🐯🦉🐺🐳🦚🦋🐲🦌",ranks:["神兽蛋","小神兽","守护兽","圣兽","传说神兽"]}};
+const AWARDS=[["ontime","⏰ 准时到",50],["hw","📚 交作业",100],["active","🙋 很积极",20],["right","✅ 答对啦",20],["red","🧧 红包",30]];
+/* 原创角色：名字,颜色,耳朵,装饰 */
+const CH="奶糖猫,#ffd59e,cat,bow|棉花兔,#ffd6e7,bunny,flower|蜂蜜熊,#e8b078,bear,scarf|泡泡蛙,#a8e68a,frog,crown|星角马,#e6d6ff,horn,star|小芽龙,#9ee6cf,horn,leaf|云朵羊,#f4f4ff,round,bow|橘子狐,#ffad66,cat,scarf|团团熊猫,#ffffff,panda,leaf|布丁鼠,#ffe680,bear,flower|海盐鲸,#a9d8ff,none,crown|莓莓狗,#ffc2b3,flop,star|月光猫,#b9b3f5,cat,star|天线宝贝星人,#c6f27a,antenna,bow|樱花鹿,#f2c49b,horn,flower|雪球企鹅,#b8c6e8,none,scarf".split("|").map(x=>x.split(","));
+function art(i){const[,c,ear,acc]=CH[i]||CH[0],L='stroke="#2b2350" stroke-width="3" stroke-linejoin="round"',two=x=>x+`<g transform="matrix(-1 0 0 1 100 0)">${x}</g>`,p=(d,f)=>`<path d="${d}" fill="${f}" ${L}/>`,o=(x,y,rx,ry,f,l=L)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${l}/>`;
+const E={cat:two(p("M18 48L16 10L44 28Z",c)+p("M22 34L22 19L35 27Z","#ff9bb5")),bunny:two(o(32,20,10,22,c)+o(32,22,4,14,"#ff9bb5","")),bear:two(o(22,30,13,13,c)),panda:two(o(22,30,13,13,"#2b2350")),round:two(o(20,36,12,12,c)+o(32,27,12,12,c)),frog:two(o(30,28,14,14,c)),horn:p("M42 32L50 4L58 32Z","#ffd23f")+two(p("M20 44L14 20L38 32Z",c)),flop:two(o(16,56,11,23,"#c98a70")),antenna:two(`<path d="M38 34L26 12" ${L}/>`+o(26,12,6,6,"#ff7ac6")),none:""};
+const A={bow:p("M68 24L86 14V36Z","#ff5d73")+p("M68 24L52 14V36Z","#ff5d73")+o(69,25,5,5,"#ff8fa0"),flower:[0,72,144,216,288].map(r=>`<g transform="rotate(${r} 74 30)">${o(74,21,6,8,"#ff9bd2")}</g>`).join("")+o(74,30,5,5,"#ffd23f"),crown:p("M36 32L33 12L43 21L50 8L57 21L67 12L64 32Z","#ffd23f"),star:p("M75 14L80 25L92 26L83 34L86 46L75 39L65 46L68 34L59 26L71 25Z","#ffe14d"),leaf:p("M50 30Q52 6 76 10Q72 30 50 30Z","#5fd07a"),scarf:p("M22 82Q50 98 78 82L76 92Q50 106 24 92Z","#35c98e")+p("M66 90L78 100L64 100Z","#35c98e")};
+return `<svg viewBox="0 0 100 104" aria-hidden="true">${E[ear]}${o(50,61,36,32,c)}${ear=="panda"?two(o(35,58,11,13,"#2b2350","")):""}${two(o(35,59,7,9,"#2b2350",'stroke="#fff" stroke-width="1"')+o(37,55,3,3,"#fff","")+o(33,63,1.5,1.5,"#fff","")+o(25,72,7,4,"#ff7f9f",'opacity=".6"'))}${o(50,68,3,2,"#2b2350","")}<path d="M42 74Q46 80 50 73Q54 80 58 74" fill="none" ${L} stroke-linecap="round"/>${A[acc]}</svg>`}
+const pic=i=>el("span",{className:"av",innerHTML:art(i),title:(CH[i]||CH[0])[0]});
+const wk=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
+function banners(k){const log=k.log||[],n=t=>log.filter(e=>e.k===t).length;let run=0,best=0,last;
+[...new Set(log.filter(e=>e.k==="ontime").map(e=>wk(e.t)))].sort((a,b)=>a-b).forEach(w=>{run=w===last+1?run+1:1;last=w;best=Math.max(best,run)});
+return [best>=3&&"⏰ 连续三周准时",n("hw")>=5&&"📚 作业小能手",n("active")>=10&&"🙋 积极之星",n("right")>=10&&"✅ 解题高手",n("red")>=3&&"🧧 红包达人",k.p>=1000&&"💯 千分达人",...(k.b||[])].filter(Boolean)}
+const demo=()=>{const s={};["小明 3 520","朵朵 3 760","乐乐 3 310","安安 3 240","果果 3 180","天天 3 90","子涵 5 1280","一诺 5 940","浩然 5 610","梓萱 5 450","宇轩 5 200","思远 6 2100","雨桐 6 1500","嘉怡 6 830","博文 6 400","可馨 6 150"].forEach((x,i)=>{const[n,y,p]=x.split(" ");s["d"+i]={n,c:"y"+y,p:+p,a:i%12,log:[]}});return s};
+/* 放到网站上时，把这里换成 Firebase 网页配置 */
+const FIREBASE=null;
+let auth=null;
+const baseCfg=()=>({year:2026,started:false,skin:"pet",pin:"",classes:[{id:"y3",name:"三年级"},{id:"y5",name:"五年级"},{id:"y6",name:"六年级"}]});
+let cfg=baseCfg(),kids={},db=null,teacher=false,cur="y3",sound=false,prev={},ready=false;
+const $=id=>document.getElementById(id);
+function el(tag,props,...ch){const e=document.createElement(tag);Object.assign(e,props);e.append(...ch.filter(x=>x!=null&&x!==false));return e}
+const btn=(t,fn,cls="")=>el("button",{type:"button",textContent:t,onclick:fn,className:cls});
+const data=()=>cfg.started?kids:demo();
+const skin=()=>cfg.skin;
+
+/* storage */
+const queue={};
+function persist(path,val){
+  if(!db){try{localStorage.setItem("arcade",JSON.stringify({cfg,kids}))}catch(e){toast("这台设备无法保存，刷新后会丢失")}return}
+  const snap=val===null?null:JSON.parse(JSON.stringify(val));
+  queue[path]=(queue[path]||Promise.resolve()).then(()=>snap===null?db.doc(path).delete():db.doc(path).set(snap)).catch(()=>toast("没有保存成功：请用网站主人的账号登录后再试"));
+}
+const saveCfg=()=>persist("config/main",cfg);
+const saveKid=id=>persist("students/"+id,kids[id]);
+function start(keep){if(cfg.started)return;kids=keep?demo():{};cfg.started=true;Object.keys(kids).forEach(saveKid);saveCfg()}
+
+/* feedback */
+let ac,tune,step=0;
+function note(f,t,len,vol){const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+const SONG=[523,659,784,659,880,784,659,0,587,659,784,880,1047,880,784,0,698,880,1047,880,784,659,587,0,523,587,659,784,587,659,523,0];
+function music(){clearInterval(tune);if(!sound)return;ac=ac||new AudioContext();ac.resume();step=0;tune=setInterval(()=>{const i=step++%SONG.length,f=SONG[i];if(f)note(f,ac.currentTime,.35,.05);if(i%4===0)note([131,175,147,196][(i>>3)%4]*(i%8?1.5:1),ac.currentTime,.6,.05)},260)}
+function beep(up){if(!sound||!ac)return;(up?[1047,1319,1568]:[440,300]).forEach((f,i)=>note(f,ac.currentTime+i*.08,.18,.09))}
+function burst(x,y){for(let i=0;i<12;i++){const s=el("span",{className:"fx",textContent:["⭐","🎉","✨","💖"][i%4]});s.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(i/2)*130}px;--y:${Math.sin(i/2)*130}px`;document.body.append(s);setTimeout(()=>s.remove(),1000)}}
+let tt;
+function toast(msg,undo){const t=$("toast");t.replaceChildren(el("div",{className:"card row"},el("b",{textContent:msg}),undo&&btn("撤销",()=>{undo();t.replaceChildren()})));clearTimeout(tt);tt=setTimeout(()=>t.replaceChildren(),5000)}
+
+/* points */
+function award(ids,a,ev){
+  start(true);const done=[];
+  ids.forEach(id=>{const k=kids[id];if(!k)return;const e={i:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:a[0],v:a[2],t:Date.now()};k.p+=a[2];k.log=[e,...(k.log||[])].slice(0,200);done.push([id,e.i]);saveKid(id)});
+  if(ev&&ev.clientX)burst(ev.clientX,ev.clientY);
+  render();
+  toast(`${done.length===1?kids[done[0][0]].n:done.length+" 位同学"} +${a[2]} 分！`,()=>{done.forEach(([id,i])=>undo(id,i));});
+}
+function undo(id,i){const k=kids[id],e=k&&(k.log||[]).find(x=>x.i===i);if(!e)return;k.p=Math.max(0,k.p-e.v);k.log=k.log.filter(x=>x!==e);saveKid(id);render()}
+
+/* views */
+function count(node,from,to){if(from===to||from==null){node.textContent=to;return}const t0=performance.now();(function f(t){const r=Math.max(0,Math.min(1,(t-t0)/700));node.textContent=Math.round(from+(to-from)*r);if(r<1)requestAnimationFrame(f)})(t0)}
+function card(id,k,rank,plain){
+  const old=prev[id],pts=el("div",{className:"big pts"});count(pts,old,k.p);
+  const c=el("div",{className:"card"+(rank?" r"+rank:"")+(old!=null&&old!==k.p?" bump":"")},
+    rank&&el("div",{className:"big",textContent:["🥇 第1名","🥈 第2名","🥉 第3名","🎖️ 第4名","🎖️ 第5名"][rank-1]}),
+    pic(k.a),el("h3",{textContent:k.n}),
+    ...banners(k).map(t=>el("div",{className:"ban",textContent:t})),pts);
+  if(teacher&&!rank&&!plain)c.append(el("div",{className:"aw"},...AWARDS.map(a=>btn(`${a[1]} +${a[2]}`,ev=>award([id],a,ev))),btn("📝 记录/编辑",()=>openKid(id),"on")));
+  return c;
+}
+function render(){
+  const all=data();
+  document.documentElement.dataset.skin=skin();
+  if(!cfg.classes.some(c=>c.id===cur))cur=cfg.classes[0]?.id;
+  $("snd").textContent=sound?"🔊 声音开":"🔇 声音关";
+  $("login").textContent=teacher?"🔒 退出老师模式":"🧑‍🏫 老师登录";
+  $("skins").replaceChildren(...(teacher?Object.keys(SKINS).map(k=>btn(SKINS[k].name,()=>{cfg.skin=k;saveCfg();render()},skin()===k?"on":"")):[]));
+  $("year").textContent=`📅 ${cfg.year} 年度积分榜`;
+  $("demo").replaceChildren();
+  if(ready&&!cfg.started)$("demo").append(el("div",{className:"row",style:"margin-bottom:12px"},el("b",{textContent:"现在展示的是示例同学。"}),teacher&&btn("保留示例并开始",()=>{start(true);render()}),teacher&&btn("清空，从零开始",()=>{start(false);render()},"hot")));
+  $("tabs").replaceChildren(...cfg.classes.map(c=>btn(c.name,()=>{cur=c.id;render()},c.id===cur?"hot":"")));
+  const list=Object.entries(all).filter(([,k])=>k.c===cur).sort((a,b)=>b[1].p-a[1].p);
+  $("ht").textContent="🏆 "+(cfg.classes.find(c=>c.id===cur)?.name||"")+"闪亮前五名";
+  $("podium").replaceChildren(...list.slice(0,5).map(([id,k],i)=>card(id,k,i+1)));
+  $("roster").replaceChildren(...list.map(([id,k])=>card(id,k)));
+  if(!list.length)$("roster").append(el("p",{textContent:"这个班还没有小伙伴。请老师登录后添加。"}));
+  $("tools").replaceChildren(...(teacher?[btn("⚡ 快速打分",openDrawer,"hot"),btn("➕ 添加学生",()=>openKid()),btn("🏫 管理班级",openClasses),btn("📅 年份与重置",openYear),...(window.claude?[]:[btn("🖨️ 打印本班",()=>printOut([cur])),btn("🖨️ 打印全部班级",()=>printOut())])]:[]));
+  let up=false,down=false;for(const[id,k]of Object.entries(all)){if(prev[id]!=null){up=up||k.p>prev[id];down=down||k.p<prev[id]}}
+  prev=Object.fromEntries(Object.entries(all).map(([id,k])=>[id,k.p]));
+  if(up)beep(true);else if(down)beep(false);
+}
+
+/* dialogs */
+const dlg=$("dlg");
+function show(title,...body){dlg.replaceChildren(el("div",{className:"row between"},el("h2",{textContent:title,style:"margin:0"}),btn("关闭",()=>dlg.close())),...body);if(!dlg.open)dlg.showModal()}
+function twice(label,fn){let armed=false;const b=btn(label,()=>{if(armed)return fn();armed=true;b.textContent="再点一次确认";b.className="hot"});return b}
+const hash=s=>String([...("arcade"+s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7));
+function openYear(){
+  const y=el("input",{type:"number",value:cfg.year,min:2000,max:2100,style:"width:8em"});
+  const val=()=>{const v=+y.value;return Number.isInteger(v)&&v>=2000&&v<=2100?v:null};
+  show("📅 年份与重置",el("div",{className:"row"},y,btn("只修改年份",()=>{if(!val())return toast("请输入正确的年份");cfg.year=val();saveCfg();dlg.close();render()},"hot")),
+    el("p",{textContent:"新学年：所有学生的积分、记录和横幅清零。旧积分会按年份存档。无法撤销。"}),
+    twice("开始新学年并清零积分",()=>{const next=val();if(!next||next<=cfg.year)return toast("请先把年份改成新的一年");start(true);
+      Object.entries(kids).forEach(([id,k])=>{k.hist={...k.hist,[cfg.year]:k.p};k.p=0;k.log=[];k.b=[];saveKid(id)});cfg.year=next;saveCfg();prev={};dlg.close();render()}));
+}
+$("login").onclick=()=>{
+  if(teacher){teacher=false;if(auth)auth.signOut();dlg.close();render();return}
+  if(!ready){toast("还在加载，请稍等");return}
+  const mail=FIREBASE&&el("input",{type:"email",placeholder:"老师邮箱"});
+  const i=el("input",{type:"password",placeholder:"密码",autocomplete:"off"}),msg=el("p",{className:"note",textContent:FIREBASE||cfg.pin?"请老师登录。":"第一次使用：请设置至少4位密码。"});
+  const enter=()=>{teacher=true;dlg.close();render()};
+  const go=()=>{if(FIREBASE){auth.signInWithEmailAndPassword(mail.value,i.value).then(enter).catch(()=>msg.textContent="邮箱或密码不对。");return}
+    if(i.value.length<4){msg.textContent="密码至少需要4位。";return}if(!cfg.pin){cfg.pin=hash(i.value);saveCfg()}else if(cfg.pin!==hash(i.value)){msg.textContent="密码不对，再试一次。";return}enter()};
+  i.onkeydown=e=>{if(e.key==="Enter")go()};
+  show("🔐 老师登录",msg,el("div",{className:"row"},mail,i,btn("进入",go,"hot")));
+};
+$("snd").onclick=()=>{sound=!sound;music();render()};
+function openKid(id){
+  const k=id?data()[id]:{n:"",c:cur,a:0,p:0,log:[]};if(!k)return;
+  let a=k.a;
+  const name=el("input",{value:k.n,placeholder:"学生姓名或昵称",maxLength:12});
+  const cls=el("select",{},...cfg.classes.map(c=>el("option",{value:c.id,textContent:c.name,selected:c.id===k.c})));
+  const pick=el("div",{className:"row pick",style:"margin:14px 0"});
+  const extra=el("input",{value:(k.b||[]).join("，"),placeholder:"自定义横幅，用逗号分开",style:"width:100%"});
+  const draw=()=>pick.replaceChildren(...CH.map((x,i)=>{const b=btn(x[0],()=>{a=i;draw()},i===a?"on":"");b.prepend(pic(i));return b}));draw();
+  const save=()=>{if(!name.value.trim()||!cls.value){name.focus();toast("请填写姓名并选择班级");return}start(true);const key=id||"s"+Date.now().toString(36);kids[key]={...(kids[key]||k),n:name.value.trim(),c:cls.value,a,b:extra.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean)};saveKid(key);cur=cls.value;dlg.close();render()};
+  show(id?"编辑 "+k.n:"添加学生",el("div",{className:"row"},name,cls),pick,extra,el("div",{className:"row"},btn("保存",save,"hot"),id&&twice("删除学生",()=>{start(true);delete kids[id];persist("students/"+id,null);dlg.close();render()})),
+    id&&el("h3",{textContent:"积分记录",style:"margin-top:16px"}),
+    ...(id?(k.log||[]).slice(0,30).map(e=>el("div",{className:"line"},el("span",{textContent:`${AWARDS.find(x=>x[0]===e.k)?.[1]||""} +${e.v}　${new Date(e.t).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}`}),btn("撤销",()=>{undo(id,e.i);openKid(id)}))):[]),
+    id&&!(k.log||[]).length&&el("p",{className:"note",textContent:"还没有记录。"}));
+}
+function openDrawer(){
+  const sel=new Set(),box=el("div",{className:"row",style:"margin:14px 0"});
+  const list=Object.entries(data()).filter(([,k])=>k.c===cur);
+  const draw=()=>box.replaceChildren(...list.map(([id,k])=>btn(`${sel.has(id)?"✔ ":""}${k.n}`,()=>{sel.has(id)?sel.delete(id):sel.add(id);draw()},sel.has(id)?"on":"")));
+  draw();
+  show("⚡ 快速打分",el("p",{className:"note",textContent:"先点选同学，再点奖励。"}),btn("全选 / 全不选",()=>{const all=sel.size===list.length;sel.clear();if(!all)list.forEach(([id])=>sel.add(id));draw()}),box,
+    el("div",{className:"row"},...AWARDS.map(a=>btn(`${a[1]} +${a[2]}`,ev=>{if(!sel.size){toast("请先选同学");return}const ids=[...sel];dlg.close();award(ids,a,ev)},"hot"))));
+}
+function openClasses(){
+  const name=el("input",{placeholder:"新班级名称",maxLength:12});
+  show("🏫 管理班级",...cfg.classes.map(c=>{const n=Object.values(data()).filter(k=>k.c===c.id).length;return el("div",{className:"line"},el("span",{textContent:`${c.name}（${n}人）`}),n?el("span",{className:"note",textContent:"有学生，不能删除"}):twice("删除",()=>{start(true);cfg.classes=cfg.classes.filter(x=>x!==c);saveCfg();render();openClasses()}))}),
+    el("div",{className:"row",style:"margin-top:14px"},name,btn("添加班级",()=>{if(!name.value.trim())return;start(true);cur="c"+Date.now().toString(36);cfg.classes.push({id:cur,name:name.value.trim()});saveCfg();render();openClasses()},"hot")));
+}
+
+/* print */
+let printIds=null;
+function buildReport(){const all=Object.entries(data());
+  $("report").replaceChildren(...cfg.classes.filter(c=>!printIds||printIds.includes(c.id)).map(c=>{const list=all.filter(([,k])=>k.c===c.id).sort((a,b)=>b[1].p-a[1].p);
+    return el("section",{},el("h1",{textContent:"奥数星星乐园"}),el("p",{textContent:`${cfg.year} 年度　${c.name}　打印日期：${new Date().toLocaleDateString("zh-CN")}`}),el("h2",{textContent:"🏆 闪亮前五名"}),el("div",{className:"podium"},...list.slice(0,5).map(([id,k],i)=>card(id,k,i+1,true))),el("h2",{textContent:"全班小伙伴"}),el("div",{className:"grid"},...list.map(([id,k])=>card(id,k,0,true))))}))}
+function printOut(ids){printIds=ids||null;window.print()}
+window.onbeforeprint=buildReport;
+window.onafterprint=()=>{printIds=null};
+/* load */
+function loaded(msg){ready=true;$("status").textContent=msg||"";render()}
+function local(){db=null;try{const s=JSON.parse(localStorage.getItem("arcade"));if(s){cfg={...baseCfg(),...s.cfg};kids=s.kids}}catch(e){}loaded("当前为单机模式：数据只保存在这台设备的浏览器里。")}
+render();
+(async()=>{
+  const slow=setTimeout(()=>{$("status").textContent="连接有点慢，请稍等……"},10000);
+  try{
+    if(FIREBASE){for(const m of["app","auth","firestore"])await new Promise((ok,no)=>document.head.append(el("script",{src:`https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-${m}-compat.js`,onload:ok,onerror:no})));
+      firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{teacher=!!u;render()})}
+    else db=window.claude?await window.claude.use("db"):null}catch(e){db=null;if(FIREBASE){clearTimeout(slow);$("status").textContent="连接失败，请检查网络后重新打开页面。";return}}
+  if(!db){clearTimeout(slow);local();return}
+  let gotC=false,gotK=false;
+  const done=()=>{if(gotC&&gotK){clearTimeout(slow);loaded()}};
+  const fail=()=>{clearTimeout(slow);ready=false;$("status").textContent="数据读取失败，请稍后重新打开页面。"};
+  db.collection("config").onSnapshot(s=>{const d=s.docs.find(x=>x.data().classes);if(d)cfg={...baseCfg(),...JSON.parse(JSON.stringify(d.data()))};gotC=true;done();if(ready)render()},fail);
+  db.collection("students").onSnapshot(s=>{kids=Object.fromEntries(s.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()))]));gotK=true;done();if(ready)render()},fail);
+})();
+</script>
+</body>
+</html>

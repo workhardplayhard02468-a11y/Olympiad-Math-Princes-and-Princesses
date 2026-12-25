@@ -270,10 +270,11 @@ window.onafterprint=()=>{printIds=null};
 /* 第一次连接云端时，把这台设备上的旧数据搬上去 */
 function upload(){if(!FIREBASE||cfg.started)return;try{const o=JSON.parse(localStorage.getItem("arcade"));if(!o||!o.cfg.started)return;cfg={...baseCfg(),...o.cfg,pin:""};kids=o.kids;Object.keys(kids).forEach(saveKid);saveCfg()}catch(e){}}
 function listen(){
+  if(FIREBASE){$("status").textContent="第3步：正在读取数据库……";setTimeout(()=>{if(!ready&&!$("status").textContent.startsWith("数据读取失败"))$("status").textContent="卡在第3步：已登录，但数据库没有回应。"},15000)}
   let gotC=false,gotK=false;
   const done=()=>{if(gotC&&gotK&&!ready){clearTimeout(slow);if(FIREBASE)teacher=true;upload();loaded()}};
   const watch=(n,fn)=>FIREBASE?db.collection(n).onSnapshot({includeMetadataChanges:true},x=>{if(ready||!x.metadata.fromCache)fn(x)},fail):db.collection(n).onSnapshot(fn,fail);
-  const fail=()=>{clearTimeout(slow);ready=false;$("status").textContent="数据读取失败，请稍后重新打开页面。"};
+  const fail=e=>{clearTimeout(slow);ready=false;$("status").textContent="数据读取失败（"+((e&&e.code)||"未知原因")+"）"};
   watch("config",s=>{const d=s.docs.find(x=>x.data().classes);if(d)cfg={...baseCfg(),...JSON.parse(JSON.stringify(d.data()))};gotC=true;done();if(ready)render()});
   watch("students",s=>{kids=Object.fromEntries(s.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()))]));gotK=true;done();if(ready)render()});
 }
@@ -284,7 +285,7 @@ render();
   const slow=setTimeout(()=>{$("status").textContent="连接有点慢，请稍等……"},10000);
   try{
     if(FIREBASE){for(const m of["app","auth","firestore"])await new Promise((ok,no)=>document.head.append(el("script",{src:`https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-${m}-compat.js`,onload:ok,onerror:no})));
-      firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.firestore();clearTimeout(slow);let on=false;auth.onAuthStateChanged(u=>{if(u&&!on){on=true;ready=false;listen()}else if(!u){if(on)location.reload();else{ready=true;$("status").textContent="请点“老师登录”查看数据。";render()}}});return}
+      firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true,merge:true});clearTimeout(slow);$("status").textContent="第2步：正在检查登录……";setTimeout(()=>{if(!ready&&!on)$("status").textContent="卡在第2步：登录检查没有回应。"},12000);let on=false;auth.onAuthStateChanged(u=>{if(u&&!on){on=true;ready=false;listen()}else if(!u){if(on)location.reload();else{ready=true;$("status").textContent="请点“老师登录”查看数据。";render()}}});return}
     else db=window.claude?await window.claude.use("db"):null}catch(e){db=null;if(FIREBASE){clearTimeout(slow);$("status").textContent="连接失败，请检查网络后重新打开页面。";return}}
   if(!db){clearTimeout(slow);local();return}
   listen();

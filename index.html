@@ -269,6 +269,7 @@ window.onafterprint=()=>{printIds=null};
 /* load */
 /* 第一次连接云端时，把这台设备上的旧数据搬上去 */
 function upload(){if(!FIREBASE||cfg.started)return;try{const o=JSON.parse(localStorage.getItem("arcade"));if(!o||!o.cfg.started)return;cfg={...baseCfg(),...o.cfg,pin:""};kids=o.kids;Object.keys(kids).forEach(saveKid);saveCfg()}catch(e){}}
+let slow;
 function listen(){
   if(FIREBASE){$("status").textContent="第3步：正在读取数据库……";setTimeout(()=>{if(!ready&&!$("status").textContent.startsWith("数据读取失败"))$("status").textContent="卡在第3步：已登录，但数据库没有回应。"},15000)}
   let gotC=false,gotK=false;
@@ -282,7 +283,7 @@ function loaded(msg){ready=true;$("status").textContent=msg||"";render()}
 function local(){db=null;try{const s=JSON.parse(localStorage.getItem("arcade"));if(s){cfg={...baseCfg(),...s.cfg};kids=s.kids}}catch(e){}loaded("当前为单机模式：数据只保存在这台设备的浏览器里。")}
 render();
 (async()=>{
-  const slow=setTimeout(()=>{$("status").textContent="连接有点慢，请稍等……"},10000);
+  slow=setTimeout(()=>{$("status").textContent="连接有点慢，请稍等……"},10000);
   try{
     if(FIREBASE){for(const m of["app","auth","firestore"])await new Promise((ok,no)=>document.head.append(el("script",{src:`https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-${m}-compat.js`,onload:ok,onerror:no})));
       firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});clearTimeout(slow);$("status").textContent="第2步：正在检查登录……";setTimeout(()=>{if(!ready&&!on)$("status").textContent="卡在第2步：登录检查没有回应。"},12000);let on=false;auth.onAuthStateChanged(u=>{if(u&&!on){on=true;ready=false;listen()}else if(!u){if(on)location.reload();else{ready=true;$("status").textContent="请点“老师登录”查看数据。";render()}}});return}

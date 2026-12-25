@@ -285,8 +285,8 @@ render();
   const slow=setTimeout(()=>{$("status").textContent="连接有点慢，请稍等……"},10000);
   try{
     if(FIREBASE){for(const m of["app","auth","firestore"])await new Promise((ok,no)=>document.head.append(el("script",{src:`https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-${m}-compat.js`,onload:ok,onerror:no})));
-      firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true,merge:true});clearTimeout(slow);$("status").textContent="第2步：正在检查登录……";setTimeout(()=>{if(!ready&&!on)$("status").textContent="卡在第2步：登录检查没有回应。"},12000);let on=false;auth.onAuthStateChanged(u=>{if(u&&!on){on=true;ready=false;listen()}else if(!u){if(on)location.reload();else{ready=true;$("status").textContent="请点“老师登录”查看数据。";render()}}});return}
-    else db=window.claude?await window.claude.use("db"):null}catch(e){db=null;if(FIREBASE){clearTimeout(slow);$("status").textContent="连接失败，请检查网络后重新打开页面。";return}}
+      firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});clearTimeout(slow);$("status").textContent="第2步：正在检查登录……";setTimeout(()=>{if(!ready&&!on)$("status").textContent="卡在第2步：登录检查没有回应。"},12000);let on=false;auth.onAuthStateChanged(u=>{if(u&&!on){on=true;ready=false;listen()}else if(!u){if(on)location.reload();else{ready=true;$("status").textContent="请点“老师登录”查看数据。";render()}}});return}
+    else db=window.claude?await window.claude.use("db"):null}catch(e){db=null;if(FIREBASE){clearTimeout(slow);$("status").textContent="连接失败（"+((e&&e.message)||"脚本没有载入")+"）";return}}
   if(!db){clearTimeout(slow);local();return}
   listen();
 })();
